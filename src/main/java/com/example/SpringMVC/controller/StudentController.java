@@ -51,5 +51,20 @@ public class StudentController {
     return list;
     }
 
+    @PostMapping
+    public StudentDto addStudent(@RequestBody StudentDto studentDto) {
+        return studentDto;
+    }
+
+    @PutMapping
+    public String updateStudent() {
+        return "Student updated";
+    }
+
+    @DeleteMapping
+    public String deleteStudent() {
+        return "Student deleted";
+    }
+
 
 }
