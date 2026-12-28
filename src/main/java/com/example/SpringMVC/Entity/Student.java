@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 @Entity
 @Getter
 @Setter
@@ -22,4 +25,8 @@ public class Student {
     private String address;
     private String phone;
     private String gender;
+
+    private LocalDate createDate=LocalDate.now();
+    private LocalTime createTime=LocalTime.now();
+
 }

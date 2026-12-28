@@ -21,22 +21,22 @@ public class StudentController {
     public final StudentService studentService;
 
     @GetMapping
-    public List<Student> getStudent() {
+    public List<StudentDto> getStudent() {
 
         return studentService.getAllStudents();
     }
 
     @GetMapping("/{studentId}")
-    public Student getStudent(@PathVariable Long studentId) {
+    public StudentDto getStudentById(@PathVariable Long studentId) {
         return studentService.getStudentById(studentId);
     }
 
 
-        @PostMapping
-        public Student addStudent (@RequestBody Student student){
+    @PostMapping
+    public StudentDto addStudent (@RequestBody StudentDto student){
 
-            return studentService.addStudent(student);
-        }
+        return studentService.addStudent(student);
+    }
 
 
 
