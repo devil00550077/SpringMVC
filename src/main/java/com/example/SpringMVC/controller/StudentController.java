@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/students")
@@ -49,7 +50,10 @@ public class StudentController {
         return studentService.deleteStudentById(studentId);
     }
 
-
+    @PatchMapping("/{studentId}")
+    public StudentDto partialStudentUpdateById (@PathVariable Long studentId,@RequestBody Map<String,Object> toBeUpdate){
+        return studentService.partialStudentUpdateById(studentId,toBeUpdate);
+    }
 
     }
 

@@ -7,8 +7,10 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 
 
@@ -67,5 +69,26 @@ public class StudentService {
         studentRepo.deleteById(studentId);
 
         return mapper.map(deleted,StudentDto.class);
+    }
+
+    public StudentDto partialStudentUpdateById(Long studentId, Map<String, Object> toBeUpdate){
+        boolean isExist= studentRepo.existsById(studentId);
+        if(!isExist){
+            throw new NoSuchElementException("Student with id: " + studentId + " does not exist");
+        }
+
+        Student student=studentRepo.findById(studentId).get();
+        Class<?> studentClass = student.getClass();
+       toBeUpdate.forEach((property,value)->{
+           try {
+               Field f=studentClass.getDeclaredField(property);
+               f.setAccessible(true);
+               f.set(student,value);
+           } catch (NoSuchFieldException | IllegalAccessException e) {
+               throw new RuntimeException(e);
+           }
+       });
+
+       return mapper.map(studentRepo.save(student),StudentDto.class);
     }
 }
