@@ -36,6 +36,20 @@ public class StudentController {
     }
 
 
+    @PutMapping("/{studentId}")
+    public StudentDto updateStudentById (@PathVariable Long studentId,
+                                         @RequestBody StudentDto student){
+
+        return studentService.updateStudentById(studentId,student);
+
+    }
+
+    @DeleteMapping("/{studentId}")
+    public StudentDto deleteStudentById (@PathVariable Long studentId){
+        return studentService.deleteStudentById(studentId);
+    }
+
+
 
     }
 

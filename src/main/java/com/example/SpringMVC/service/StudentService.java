@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 
 @Service
@@ -42,5 +43,29 @@ public class StudentService {
     }
 
 
+    public StudentDto updateStudentById(Long studentId, StudentDto student) {
+       boolean isExist= studentRepo.existsById(studentId);
+       if(!isExist){
+           throw new NoSuchElementException("Student with id: " + studentId + " does not exist");
+       }
+        Student s1=mapper.map(student,Student.class);
 
+       s1.setId(studentId);
+
+      return mapper.map(studentRepo.save(s1),StudentDto.class);
+
+
+
+    }
+
+    public StudentDto deleteStudentById(Long studentId) {
+        boolean isExist= studentRepo.existsById(studentId);
+        if(!isExist){
+            throw new NoSuchElementException("Student with id: " + studentId + " does not exist");
+        }
+        Student deleted=studentRepo.findById(studentId).get();
+        studentRepo.deleteById(studentId);
+
+        return mapper.map(deleted,StudentDto.class);
+    }
 }
